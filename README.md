@@ -11,7 +11,7 @@ short_description: Tourism review sentiment from text and screenshots
 
 # Tourism Review AI
 
-A local Streamlit app that classifies sentiment (positive, neutral, negative) for Vietnamese and English tourism reviews ufrom typed review text and screenshots of comments. Everything runs locally on CPU with ONNX Runtime—no GPU or API keys needed.
+A local Streamlit app that classifies sentiment (positive, neutral, negative) for Vietnamese and English tourism reviews from typed review text and screenshots of comments. Everything runs locally on CPU with ONNX Runtime—no GPU or API keys needed.
 
 ## How it works
 

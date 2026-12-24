@@ -18,7 +18,7 @@ def _ocr_then_text(image, text_model):
     return (found, text_model.analyze(found[:1000])) if found else (found, None)
 
 
-def analyze_local(text, image, text_model, image_model):
+def analyze_local(text, image, text_model):
     """Return a dict: text, ocr_text, ocr, image.
 
     text / ocr are (prediction, scores[, language]) tuples or None.

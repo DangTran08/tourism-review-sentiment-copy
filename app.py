@@ -108,6 +108,13 @@ if submitted:
                         show_part(title, part, f"Language: {LANGUAGE[part[2]]}")
             if image is not None and not result["ocr"]:
                 st.warning("No readable text found in the screenshot, or OCR is off.")
+            if image is not None:
+                st.image(image, use_container_width=True)
+            if result["ocr_text"]:
+                st.markdown("**Text read from the photo (OCR):**")
+                st.text(result["ocr_text"])
+        except Exception as exc:
+            st.error(f"Unable to analyze review: {exc}")
 
 with st.expander("Example inputs"):
     st.write("Positive: The hotel was spotless and our tour guide was excellent!")
