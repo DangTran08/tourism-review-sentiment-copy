@@ -1,0 +1,8 @@
+services:
+  sentiment-ai:
+    build: .
+    image: sentiment-ai:latest
+    container_name: sentiment-ai
+    ports:
+      - "127.0.0.1:8002:8000"
+    restart: "no"
