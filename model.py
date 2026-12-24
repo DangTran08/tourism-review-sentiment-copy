@@ -160,6 +160,26 @@ def lexicon_label(text):
         score += sign
     return "positive" if score > 0 else "negative" if score < 0 else None
 
+MIXED_NEGATIVE = {"cũ", "nhỏ", "đông", "mắc", "old", "small"}
+# These have a second meaning ("hay" = or, "nguoi" = người), so they don't count here.
+MIXED_IGNORE = {"hay", "nguoi"}
+MIXED_MAX_WORDS = 25  # longer reviews are left to the model
+
+
+def is_mixed(text):
+    """True when a short comment has both a good and a bad opinion word."""
+    words = _words(unicodedata.normalize("NFC", text))
+    if len(words) > MIXED_MAX_WORDS:
+        return False
+    signs = set()
+    for i, word in enumerate(words):
+        if word in MIXED_IGNORE:
+            continue
+        sign = (word in LEXICON["positive"]) - (word in LEXICON["negative"] | MIXED_NEGATIVE)
+        if i > 0 and words[i - 1] in NEGATIONS:
+            sign = -sign
+        signs.add(sign)
+    return {1, -1} <= signs
 
 class BilingualSentimentModel:
     """Send Vietnamese text to ViSoBERT and other text to the English model."""
@@ -175,7 +195,7 @@ class BilingualSentimentModel:
         if tag:  # a hand-tagged comment wins over the model
             return tag, {k: float(k == tag) for k in ("positive", "neutral", "negative")}, language
         prediction, scores = self.models[language].analyze(text)
-        label = lexicon_label(text)
+        label = "neutral" if is_mixed(text) else lexicon_label(text)
         if label:
             scores = {k: (1 - LEXICON_WEIGHT) * v + LEXICON_WEIGHT * (k == label)
                       for k, v in scores.items()}
